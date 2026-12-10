@@ -1,35 +1,34 @@
 # Bluetooth metadata monitor
 
-Bluetooth qurilmalarining efir metama’lumotlarini kuzatuvchi loyiha. Boshlang‘ich versiya **nom, MAC, RSSI, oxirgi ko‘rilgan vaqt va kuzatuv soni**ni ko‘rsatadi.
+Bluetooth qurilmalarining efir metama’lumotlarini kuzatuvchi loyiha. Boshlang‘ich Windows GUI **Bluetooth LE reklama signallaridan** nom, ko‘rinadigan manzil (adapter/API taqdim etsa), RSSI, oxirgi ko‘rilgan vaqt va kuzatuv sonini chiqaradi.
 
-## Xavfsizlik chegarasi
+## Windows’da ishga tushirish
 
-Bu dastur:
+1. Windows 10/11 kompyuterida ichki Bluetooth adapter yoqilgan bo‘lsin. Wi-Fi adapteri o‘zi Bluetooth skaner vazifasini bajarmaydi.
+2. Python 3.9+ o‘rnating va repozitoriyani yuklab oling.
+3. Repozitoriya papkasida PowerShell ochib bajaring:
 
-- tugma bosishlarini yoki kiritilgan matnni yozib olmaydi;
-- shifrlangan Bluetooth trafikni ochmaydi;
-- radio paket ichidagi foydalanuvchi foydali yukini o‘qimaydi;
-- faqat o‘zingizning ruxsatli laboratoriya muhitida ishlatilishi kerak.
+```powershell
+python -m pip install -r requirements.txt
+python windows_bluetooth_gui.py
+```
+
+Ilova oynasida **Skanerlashni boshlash** tugmasini bosing. To‘xtatish uchun **To‘xtatish** tugmasi mavjud.
+
+Windows va adapter cheklovlariga ko‘ra BLE reklama qurilmalarigina ko‘rinishi mumkin; Classic Bluetooth qurilmalarining efir metama’lumotlari ko‘rinmasligi mumkin. Ba’zi OS/API versiyalari BLE manzilini yashirishi yoki qurilma random manzil ishlatishi mumkin, shuning uchun MAC/manzil ma’lumoti doimiy yoki kafolatlangan emas. BLE reklama paketi ko‘rinishi qurilma ulanganini, ma’lumot uzatayotganini yoki klaviatura ekanini tasdiqlamaydi.
 
 ## Demo
-
-To‘liq platforma skaneri qo‘shilmaguncha namoyish ma’lumotlari bilan ishlatish mumkin:
 
 ```bash
 python bluetooth_metadata_monitor.py --demo
 ```
 
-## Keyingi bosqichlar
+Demo faqat sintetik namunani ko‘rsatadi; u haqiqiy Bluetooth skaneri emas.
 
-1. Windows yoki Linux uchun BLE/BlueZ adapterini ulash.
-2. MAC randomization va RSSI kuzatuvini aniqlash.
-3. Reklama paketi va ulangan qurilmalar uchun alohida o‘lchovlarni saqlash.
-4. Faqat ruxsatli test qurilmalarida avtomatlashtirilgan tahlil.
+## Xavfsizlik va maxfiylik
 
-## Talablar
+Dastur faqat operatsion tizim taqdim etgan BLE reklama metama’lumotlarini kuzatadi. U qurilmalarga ulanmaydi, GATT xizmatlarini o‘qimaydi, tugma bosishlarini yoki trafik mazmunini yig‘maydi. Uni ruxsatli va qonuniy test muhitida ishlating.
 
-- Python 3.9+
+## Boshqa skript
 
-## Litsenziya
-
-Loyiha MIT litsenziyasi ostida.
+`bluetooth_audit.py` BlueZ `bluetoothctl` yordamida mahalliy kompyuterga juftlangan qurilmalarni ko‘rsatadi. U efir skaneri emas.
