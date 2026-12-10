@@ -2,7 +2,7 @@
 
 Linux va BlueZ uchun yengil, Python standart kutubxonasiga asoslangan yordamchi dastur. Kompyuterda juftlangan Bluetooth qurilmalarini ko‘rsatib, `bluetoothctl` taqdim etadigan tanlangan metama’lumotlarni chiqaradi.
 
-**Maxfiylik chegarasi:** dastur Bluetooth radio trafikni tinglamaydi, klaviatura tugmalarini yoki kiritilgan matnni o‘qimaydi, hech qanday qurilmaga ulanmaydi va ma’lumotni tarmoqqa yubormaydi. U faqat mahalliy `bluetoothctl` buyruqlarini chaажруулна.
+**Maxfiylik chegarasi:** dastur Bluetooth radio trafikni tinglamaydi, klaviatura tugmalarini yoki kiritilgan matnni o‘qimaydi, hech qanday qurilmaga ulanmaydi va ma’lumotni tarmoqqa yubormaydi. U faqat mahalliy `bluetoothctl` buyruqlarini chaqiradi.
 
 ## Talablar
 
