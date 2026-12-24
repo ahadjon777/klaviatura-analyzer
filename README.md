@@ -30,6 +30,19 @@ Dastur juftlangan qurilma nomi, Bluetooth manzili va mavjud bo‘lsa `Paired`, `
 python3 -m unittest discover -s tests -v
 ```
 
+## Windows BLE dashboard
+
+`windows_bluetooth_gui.py` instrument-uslubidagi grafik interfeysni ochadi. **Demo spektr** faqat sintetik ko‘rgazmali signal chizadi; haqiqiy adapterdan olingan o‘lchov emas. **BLE skanerlashni boshlash** rejimi esa Windows/OS taqdim etgan BLE reklama metama’lumotlari va RSSI vaqt qatorinigina ko‘rsatadi. OS API kanal o‘lchovlarini bermagani uchun live grafik 2.4 GHz RF spektri emas.
+
+Windows 10/11 va Python 3.9+ tizimida:
+
+```powershell
+python -m pip install -r requirements.txt
+python windows_bluetooth_gui.py
+```
+
+Ilova qurilmalarga ulanmaydi, GATT xizmatlarini yoki reklama payload mazmunini o‘qimaydi, klaviatura tugmalarini qayd etmaydi. Batafsil ma’lumot `BLUETOOTH_MONITOR.md` faylida.
+
 ## Cheklovlar
 
 Ko‘rsatilgan metama’lumotlar qurilmaning firmware’i xavfsizligini yoki aloqa shifrlanishini isbotlamaydi. Xavfsizlik bo‘yicha xulosa chiqarish uchun ishlab chiqaruvchi hujjatlari, firmware versiyasi va alohida, ruxsatli test muhiti kerak.

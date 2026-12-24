@@ -13,7 +13,7 @@ python -m pip install -r requirements.txt
 python windows_bluetooth_gui.py
 ```
 
-Ilova oynasida **Skanerlashni boshlash** tugmasini bosing. To‘xtatish uchun **To‘xtatish** tugmasi mavjud.
+Ilova instrument-uslubidagi spektr dashboardini ochadi. **Demo spektr** sintetik namuna chizadi va radio adapterdan o‘qimaydi. **BLE skanerlashni boshlash** tugmasi jonli rejimga o‘tkazib, OS bergan RSSI qiymatlarining vaqt qatorini va qurilmalar ro‘yxatini ko‘rsatadi. To‘xtatish uchun **To‘xtatish** tugmasi mavjud. Jonli rejimdagi RSSI grafiki RF spektri emas: standart OS skan API odatda kanal o‘lchovlarini taqdim etmaydi.
 
 Windows va adapter cheklovlariga ko‘ra BLE reklama qurilmalarigina ko‘rinishi mumkin; Classic Bluetooth qurilmalarining efir metama’lumotlari ko‘rinmasligi mumkin. Ba’zi OS/API versiyalari BLE manzilini yashirishi yoki qurilma random manzil ishlatishi mumkin, shuning uchun MAC/manzil ma’lumoti doimiy yoki kafolatlangan emas. BLE reklama paketi ko‘rinishi qurilma ulanganini, ma’lumot uzatayotganini yoki klaviatura ekanini tasdiqlamaydi.
 
