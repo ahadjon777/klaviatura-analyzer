@@ -32,7 +32,7 @@ python3 -m unittest discover -s tests -v
 
 ## Windows BLE dashboard
 
-`windows_bluetooth_gui.py` instrument-uslubidagi grafik interfeysni ochadi. **Demo spektr** faqat sintetik ko‘rgazmali signal chizadi; haqiqiy adapterdan olingan o‘lchov emas. **BLE skanerlashni boshlash** rejimi esa Windows/OS taqdim etgan BLE reklama metama’lumotlari va RSSI vaqt qatorinigina ko‘rsatadi. OS API kanal o‘lchovlarini bermagani uchun live grafik 2.4 GHz RF spektri emas.
+`windows_bluetooth_gui.py` instrument-uslubidagi grafik interfeysni ochadi. **Demo spektr** faqat sintetik ko‘rgazmali signal chizadi; haqiqiy adapterdan olingan o‘lchov emas. **BLE skanerlashni boshlash** rejimi esa Windows/OS taqdim etgan BLE reklama metama’lumotlari va RSSI vaqt qatorinigina ko‘rsatadi. **Security Panel** pairing/shifrlashni faqat mavjud metadata chegarasida izohlaydi: ulanish qilinmagani uchun shifrlash holati noma’lum, deshifrlash va tugma yozib olish yo‘q. OS API kanal o‘lchovlarini bermagani uchun live grafik 2.4 GHz RF spektri emas.
 
 Windows 10/11 va Python 3.9+ tizimida:
 

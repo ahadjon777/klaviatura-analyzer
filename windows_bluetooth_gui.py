@@ -101,6 +101,9 @@ class BluetoothMonitorApp:
             control, "DEMO SPEKTR", self.toggle_demo, "#21352d", GREEN,
         )
         self.demo_button.pack(side="left", padx=(9, 0))
+        self._button(
+            control, "SECURITY PANEL", self.open_security_panel, "#21352d", CYAN,
+        ).pack(side="left", padx=(9, 0))
         tk.Label(
             control, textvariable=self.status_text, bg=PANEL, fg=CYAN,
             font=("Segoe UI", 9, "bold"),
@@ -243,6 +246,61 @@ class BluetoothMonitorApp:
             font=("Segoe UI", 8), wraplength=220, justify="left",
         ).pack(anchor="w")
         return value_label
+
+    def open_security_panel(self) -> None:
+        panel = tk.Toplevel(self.root)
+        panel.title("Security diagnostics | Klaviatura Analyzer")
+        panel.configure(bg=BG)
+        panel.geometry("620x460")
+        panel.resizable(False, False)
+        panel.transient(self.root)
+
+        tk.Label(
+            panel, text="SECURITY DIAGNOSTICS", bg=BG, fg=TEXT,
+            font=("Segoe UI", 15, "bold"), padx=22, pady=18,
+        ).pack(anchor="w")
+        tk.Label(
+            panel,
+            text="Faqat operatsion tizim bergan BLE reklama metadata. Ulanish yoki HID ma'lumotlari olinmaydi.",
+            bg=BG, fg=MUTED, font=("Segoe UI", 9), padx=22, wraplength=560,
+            justify="left",
+        ).pack(anchor="w", pady=(0, 14))
+
+        status_panel = tk.Frame(panel, bg=PANEL, padx=18, pady=8)
+        status_panel.pack(fill="x", padx=22)
+        diagnostics = (
+            ("Pairing / ulanish", "Ishlatilmaydi — skaner faqat reklama metadata oladi", CYAN),
+            ("Shifrlash holati", "NOMA'LUM — ulanish qilinmagani uchun aniqlanmaydi", ORANGE),
+            ("Trafikni deshifrlash", "Mavjud emas", MUTED),
+            ("Klaviatura tugmalarini yozish", "O'CHIRILGAN — HID/input capture yo'q", GREEN),
+        )
+        for label, value, color in diagnostics:
+            row = tk.Frame(status_panel, bg=PANEL, pady=8)
+            row.pack(fill="x")
+            tk.Label(
+                row, text=label, bg=PANEL, fg=MUTED,
+                font=("Segoe UI", 9, "bold"), width=28, anchor="w",
+            ).pack(side="left")
+            tk.Label(
+                row, text=value, bg=PANEL, fg=color,
+                font=("Segoe UI", 9, "bold"), wraplength=320, justify="left",
+            ).pack(side="left", fill="x", expand=True)
+
+        note = tk.Frame(panel, bg="#1c2a22", padx=16, pady=13)
+        note.pack(fill="x", padx=22, pady=16)
+        tk.Label(
+            note, text="QURILMA EGASI UCHUN XAVFSIZ TEKSHIRUV", bg="#1c2a22",
+            fg=GREEN, font=("Segoe UI", 9, "bold"),
+        ).pack(anchor="w")
+        tk.Label(
+            note,
+            text="Klaviaturangiz xavfsizligini tekshirish uchun ishlab chiqaruvchi ko'rsatgan pairing va encryption sozlamalarini tekshiring, firmware'ni yangilang va ishlatilmaydigan pairinglarni olib tashlang. Ushbu dastur klaviatura kiritmalarini yig'maydi.",
+            bg="#1c2a22", fg=TEXT, font=("Segoe UI", 9), wraplength=540,
+            justify="left", pady=7,
+        ).pack(anchor="w")
+        self._button(panel, "YOPISH", panel.destroy, "#283338", TEXT).pack(
+            anchor="e", padx=22, pady=(0, 18),
+        )
 
     def toggle_demo(self) -> None:
         if self.worker and self.worker.is_alive():
